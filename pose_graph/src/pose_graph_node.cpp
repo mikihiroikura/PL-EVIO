@@ -766,7 +766,7 @@ TS_LK_THRESHOLD= fsSettings["TS_LK_threshold"];
         FAST_RELOCALIZATION = fsSettings["fast_relocalization"];// 是否快速重定位，这个和VIO结点有交互
 
         //下面是用于记录有了回环之后的结果的
-        VINS_RESULT_PATH = VINS_RESULT_PATH + "/pl_evio_result_loop.txt";
+        VINS_RESULT_PATH = VINS_RESULT_PATH + "/pl_evio_result_loop_" + std::to_string(ros::master::getPort()) + ".txt";
         std::ofstream fout(VINS_RESULT_PATH, std::ios::out);
         fout.close();
 
