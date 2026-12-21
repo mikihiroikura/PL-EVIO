@@ -388,6 +388,7 @@ int main(int argc, char **argv)
     }
     line_results_file.open(OUTPUT_PATH + "/lines.csv",std::ios::out);
     line_ids_file.open(OUTPUT_PATH + "/line_ids.csv",std::ios::out);
+    ROS_INFO("Output directory: %s", OUTPUT_PATH.c_str());
 
     // If LINE_SEGMENTS_CSV is not empty, initialize the line detector with the CSV file
     if (LINE_SEGMENTS_CSV != "") {
