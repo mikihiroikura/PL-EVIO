@@ -19,6 +19,8 @@
 #include <thread>
 #include <mutex>
 #include <tuple>  
+#include <cerrno>
+#include <sys/stat.h>
 
 // #include <iostream>
 // #include <sstream>
@@ -379,8 +381,13 @@ int main(int argc, char **argv)
     ros::NodeHandle n("~");// 声明一个句柄，～代表这个节点的命名空间
     ros::console::set_logger_level(ROSCONSOLE_DEFAULT_NAME, ros::console::levels::Info); // 设置ros log级别
     readParameters(n); // 读取配置文件
-    line_results_file.open("/home/plevio/lines.csv",std::ios::out);
-    line_ids_file.open("/home/plevio/line_ids.csv",std::ios::out);
+    if (::mkdir(OUTPUT_PATH.c_str(), 0755) != 0 && errno != EEXIST)
+    {
+        ROS_ERROR("Failed to create output directory: %s", OUTPUT_PATH.c_str());
+        return 1;
+    }
+    line_results_file.open(OUTPUT_PATH + "/lines.csv",std::ios::out);
+    line_ids_file.open(OUTPUT_PATH + "/line_ids.csv",std::ios::out);
 
     // If LINE_SEGMENTS_CSV is not empty, initialize the line detector with the CSV file
     if (LINE_SEGMENTS_CSV != "") {

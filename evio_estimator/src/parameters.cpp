@@ -1,4 +1,5 @@
 #include "parameters.h"
+#include <ros/master.h>
 
 double INIT_DEPTH;
 double MIN_PARALLAX;
@@ -73,6 +74,7 @@ void readParameters(ros::NodeHandle &n)
 
     std::string OUTPUT_PATH;
     fsSettings["output_path"] >> OUTPUT_PATH;
+    OUTPUT_PATH += "/" + std::to_string(ros::master::getPort());
     VINS_RESULT_PATH = OUTPUT_PATH + "/evio_result_no_loop.csv";//把结果输出
     std::cout << "result path " << VINS_RESULT_PATH << std::endl;
 

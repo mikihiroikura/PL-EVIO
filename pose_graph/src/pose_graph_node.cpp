@@ -22,6 +22,7 @@
 #include "utility/CameraPoseVisualization.h"
 #include "parameters.h"
 #include <cmath>
+#include <filesystem>
 #define SKIP_FIRST_CNT 10
 using namespace std;
 
@@ -757,16 +758,18 @@ TS_LK_THRESHOLD= fsSettings["TS_LK_threshold"];
         fsSettings["save_image"] >> DEBUG_IMAGE;//这个应该是可视化回环的参数
         fsSettings["save_loop_match"]>>SAVE_LOOP_MATCH;//可视化所有回环检测的图像
 
-        // create folder if not exists
-        FileSystemHelper::createDirectoryIfNotExists(POSE_GRAPH_SAVE_PATH.c_str());
-        FileSystemHelper::createDirectoryIfNotExists(VINS_RESULT_PATH.c_str());
-
         VISUALIZE_IMU_FORWARD = fsSettings["visualize_imu_forward"];// 可视化是否使用imu进行前推
         LOAD_PREVIOUS_POSE_GRAPH = fsSettings["load_previous_pose_graph"]; // 是否加载已有地图
         FAST_RELOCALIZATION = fsSettings["fast_relocalization"];// 是否快速重定位，这个和VIO结点有交互
 
         //下面是用于记录有了回环之后的结果的
-        VINS_RESULT_PATH = VINS_RESULT_PATH + "/pl_evio_result_loop_" + std::to_string(ros::master::getPort()) + ".txt";
+        VINS_RESULT_PATH = VINS_RESULT_PATH + "/" + std::to_string(ros::master::getPort());
+        if (POSE_GRAPH_SAVE_PATH.empty()) {
+            POSE_GRAPH_SAVE_PATH = VINS_RESULT_PATH + "/";
+        }
+        FileSystemHelper::createDirectoryIfNotExists(VINS_RESULT_PATH.c_str());
+        FileSystemHelper::createDirectoryIfNotExists(POSE_GRAPH_SAVE_PATH.c_str());
+        VINS_RESULT_PATH = VINS_RESULT_PATH + "/pl_evio_result_loop.txt";
         std::ofstream fout(VINS_RESULT_PATH, std::ios::out);
         fout.close();
 

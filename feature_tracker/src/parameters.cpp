@@ -1,10 +1,12 @@
 #include "parameters.h"
 #include <opencv2/core/eigen.hpp>
+#include <ros/master.h>
 
 std::string IMAGE_TOPIC;
 std::string IMAGE1_TOPIC;//双目时，左相机的topic
 std::string IMAGE2_TOPIC; //双目时，右相机的topic
 std::string EVENT_TOPIC;//事件的话题
+std::string OUTPUT_PATH;
 std::string IMU_TOPIC;
 std::string LINE_SEGMENTS_CSV = "";
 std::string LINE_SEGMENTS_METHOD = "";
@@ -93,6 +95,8 @@ void readParameters(ros::NodeHandle &n)
     fsSettings["image2_topic"] >> IMAGE2_TOPIC; 
     fsSettings["event_topic"] >> EVENT_TOPIC;//事件话题的读入
     fsSettings["imu_topic"] >> IMU_TOPIC;
+    fsSettings["output_path"] >> OUTPUT_PATH;
+    OUTPUT_PATH += "/" + std::to_string(ros::master::getPort());
     fsSettings["line_segments_csv"] >> LINE_SEGMENTS_CSV;
     fsSettings["line_segments_method"] >> LINE_SEGMENTS_METHOD;
     fsSettings["rosbag_start_time"] >> ROSBAG_START_TIME;

@@ -16,6 +16,7 @@ extern std::string IMAGE_TOPIC;
 extern std::string IMAGE1_TOPIC;//双目时，左相机的topic
 extern std::string IMAGE2_TOPIC; //双目时，右相机的topic
 extern std::string EVENT_TOPIC;//事件的话题
+extern std::string OUTPUT_PATH;
 extern std::string LINE_SEGMENTS_CSV;
 extern std::string LINE_SEGMENTS_METHOD;
 extern double ROSBAG_START_TIME;
